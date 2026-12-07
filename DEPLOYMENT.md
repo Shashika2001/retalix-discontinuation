@@ -83,11 +83,15 @@ file therefore carries its own preprocessing.
 
 ```bash
 source .venv/bin/activate
-export RETALIX_DATA_DIR="/path/to/folder/with/ProductDetails.csv"
-python evaluate.py                         # gate: must print "GATE PASSED"
-./deploy_local.sh                          # gate + docker compose up (API on :8000)
+export RETALIX_DATA_DIR="/path/to/folder/with/the/csv/files"
+./deploy_local.sh                          # tests + gate + docker compose up (API on :8000)
+curl -s localhost:8000/health
 python batch_predict.py --input "$RETALIX_DATA_DIR/CatalogueDiscontinuation.csv" --edition 94
 ```
+
+To check a fresh image end to end, run `./scripts/smoke_test.sh`. It builds the image, starts a
+temporary container, calls `/health` and `/predict` (valid and invalid input), then removes the
+container.
 
 The container reads `ProductDetails.csv` from a read-only volume (`RETALIX_DATA_DIR`). No data is baked
 into the image.
@@ -103,6 +107,19 @@ into the image.
 
 PSI levels: below 0.1 is stable, 0.1–0.25 is watch, above 0.25 is drift. These levels and the
 minimum sample size are set in `config.yaml`.
+
+Online requests always describe "this week", so `monitor.py` resamples the training reference to the
+same mix of week and season before comparing. Week and season are therefore not reported as drift.
+
+**Caveat:** PSI on `Supplier` (about 1,400 values) is inflated when there are only a few hundred
+requests. Read it alongside the department and prediction PSI, or check a full batch run with
+`--batch`.
+
+**What it found on edition 94.** We replayed 300 real product histories through the container. The
+monitor flagged drift in department (PSI 4.3), supplier and product type, and in the predicted
+probabilities (PSI 1.7). The batch file showed the same: prediction PSI 1.2, mean probability 0.30
+against 0.37 in training. This matches `src/monitor.py`: edition 94 has a different department mix,
+so the model should be retrained once its outcomes are known.
 
 **Why this matters.** Zillow Offers' price models kept buying houses after the market turned, and
 the error was caught too late. Here, the drift check compares this week's inputs and scores with

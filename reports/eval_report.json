@@ -1,7 +1,7 @@
 {
   "model_version": "v1.0.0_20261207_090215",
   "chosen_model": "hgb",
-  "generated_utc": "2026-12-07T14:45:49+00:00",
+  "generated_utc": "2026-12-07T14:56:51+00:00",
   "test_edition": 93,
   "threshold": 0.636863216214541,
   "pr_auc": 0.921,

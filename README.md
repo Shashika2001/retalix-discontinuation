@@ -39,6 +39,10 @@ Common problems:
 
 Full details of each step are in section 3.
 
+**Production deployment** (Docker, batch job, evaluation gate, monitoring, rollback, CI) is
+described in [DEPLOYMENT.md](DEPLOYMENT.md): `./deploy_local.sh` runs the tests and the gate, then
+starts the API with docker compose.
+
 
 ---
 

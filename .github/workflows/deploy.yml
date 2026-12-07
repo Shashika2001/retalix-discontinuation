@@ -1,0 +1,43 @@
+# CI: test -> evaluation gate -> build the Docker image. Stops there on purpose:
+# nothing is pushed to a registry or cloud, and no credentials are used.
+name: test-gate-build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-gate-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"     # same as the image and the deployed model
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Unit and API tests
+        # The coursework CSVs are not in the repository: data-dependent tests skip,
+        # the serving tests use the committed model and a synthetic product table.
+        run: python -m pytest -q -rs
+
+      - name: Evaluation gate
+        # Without the data, re-check the committed reports/eval_report.json against
+        # config.yaml, and fail if it is for a different model than models/latest.json.
+        run: python evaluate.py --gate-only
+
+      - name: Build Docker image
+        run: docker build -t retalix-discontinuation:${{ github.sha }} .
+
+      - name: Image summary
+        run: docker image ls retalix-discontinuation
