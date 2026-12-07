@@ -1,0 +1,39 @@
+# Deployment settings for the Retalix discontinuation model.
+# Every value can be overridden by an environment variable (shown on the right),
+# so the same file works on a laptop, in Docker and in CI. No secrets live here.
+#
+# Training settings (editions, features, seeds) stay in src/config.py.
+
+serving:
+  host: 0.0.0.0                  # SERVE_HOST
+  port: 8000                     # SERVE_PORT
+  request_log_db: monitoring/serve/requests.db   # REQUEST_LOG_DB  (SQLite, one row per request)
+
+batch:
+  output_dir: predictions        # BATCH_OUTPUT_DIR
+  run_log: monitoring/serve/batch_runs.csv       # BATCH_RUN_LOG
+
+evaluation:
+  test_edition: 93               # held-out edition with real outcomes
+  report_md: reports/eval_report.md
+  report_json: reports/eval_report.json
+  min_slice_rows: 2000           # slices smaller than this are reported but never flagged
+  flag_f1_drop: 0.10             # a slice is FLAGGED if its F1 is this much below overall F1
+
+gate:
+  # Deployment fails if the model does not beat the zero-rule baseline (always checked),
+  # or if any CRITICAL slice breaks one of these limits.
+  min_slice_f1: 0.60             # GATE_MIN_SLICE_F1
+  max_slice_f1_drop: 0.20        # GATE_MAX_SLICE_F1_DROP  (vs overall F1)
+  critical_slices:               # slice families that must pass the gate
+    - DIorDOM
+    - Seasonal
+    - SpringSummer
+    - weeks_band
+    - new_vs_returning
+
+monitoring:
+  psi_watch: 0.10
+  psi_drift: 0.25
+  min_requests_for_drift: 200    # PSI is unreliable on smaller samples
+  recent_days: 7                 # window of logged requests compared with training
