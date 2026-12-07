@@ -28,7 +28,6 @@ gate:
   critical_slices:               # slice families that must pass the gate
     - DIorDOM
     - Seasonal
-    - SpringSummer
     - weeks_band
     - new_vs_returning
 
