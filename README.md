@@ -1,4 +1,4 @@
-# Retalix – Product Discontinuation Prediction (7DATA001W coursework)
+# Retalix – Product Discontinuation Prediction 
 
 End-to-end, reproducible ML pipeline that predicts, at any week before a range refresh, which products
 will be **discontinued** after the refresh. Includes data cleaning, EDA, feature engineering, two tuned
