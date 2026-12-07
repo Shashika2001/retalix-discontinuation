@@ -67,6 +67,53 @@ def features_from_history(product_key: int, cat_edition: int, spring_summer: boo
     return build_features(rows, hist)
 
 
+BATCH_INPUT_COLS = ["CatEdition", "SpringSummer", "ProductKey"] + REQUIRED_HISTORY_COLS
+
+
+def history_for(keys: pd.DataFrame, art: dict) -> pd.DataFrame:
+    """Product history (prior_editions, prev_discontinued...) for many product-editions.
+
+    Vectorised version of the fallback in features_from_history: a product-edition
+    already in the saved history table uses its row; a new one is derived from
+    the product's EARLIER editions only.
+    """
+    h = art["history"]
+    cols = ["ProductKey", "CatEdition", "prior_editions", "prev_discontinued", "prev_discontinued_known"]
+    keys = keys[["ProductKey", "CatEdition"]].drop_duplicates()
+    known = keys.merge(h[cols], on=["ProductKey", "CatEdition"], how="inner")
+    new = keys.merge(known[["ProductKey", "CatEdition"]], how="left", indicator=True)
+    new = new[new["_merge"] == "left_only"].drop(columns="_merge")
+    if new.empty:
+        return known
+    past = new.merge(h, on="ProductKey", suffixes=("", "_past"))
+    past = past[past["CatEdition_past"] < past["CatEdition"]]
+    prior = past.groupby(["ProductKey", "CatEdition"]).size().rename("prior_editions")
+    lab = past[~past["CatEdition_past"].isin(config.LIVE_EDITIONS)].sort_values("CatEdition_past")
+    last = lab.groupby(["ProductKey", "CatEdition"])[config.TARGET].last().rename("prev_discontinued")
+    derived = new.set_index(["ProductKey", "CatEdition"]).join(prior).join(last).reset_index()
+    derived["prior_editions"] = derived["prior_editions"].fillna(0).astype(int)
+    derived["prev_discontinued_known"] = derived["prev_discontinued"].notna().astype(int)
+    derived["prev_discontinued"] = derived["prev_discontinued"].fillna(False).astype(int)
+    return pd.concat([known, derived[cols]], ignore_index=True)
+
+
+def features_from_rows(rows: pd.DataFrame, art: dict) -> tuple[pd.DataFrame, list[int]]:
+    """Batch counterpart of features_from_history: weekly rows of MANY products.
+
+    `rows` has the raw catalogue columns (BATCH_INPUT_COLS). Returns the
+    engineered features (one row per input row) and the ProductKeys that were
+    skipped because they are not in ProductDetails.
+    """
+    validate_schema(rows, BATCH_INPUT_COLS)
+    rows = rows[BATCH_INPUT_COLS].copy()
+    rows["Status"] = rows["Status"].astype(str).str.strip().str.upper()
+    rows["SpringSummer"] = rows["SpringSummer"].astype(bool)
+    prods = art["products"]
+    unknown = sorted(set(rows["ProductKey"]) - set(prods["ProductKey"]))
+    rows = rows[~rows["ProductKey"].isin(unknown)].merge(prods, on="ProductKey", how="left")
+    return build_features(rows, history_for(rows, art)), [int(k) for k in unknown]
+
+
 def predict_frame(feats: pd.DataFrame, art: dict) -> pd.DataFrame:
     """Score an engineered-feature frame. Returns probability + label."""
     validate_schema(feats, config.INPUT_FEATURES)
