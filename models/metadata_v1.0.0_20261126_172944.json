@@ -1,0 +1,166 @@
+{
+  "version": "v1.0.0_20261126_172944",
+  "run_id": "20261126_172944",
+  "created_utc": "20261126_172944",
+  "quick": false,
+  "chosen_model": "hgb",
+  "model_paths": {
+    "logreg": "models/discontinuation_logreg_v1.0.0_20261126_172944.joblib",
+    "hgb": "models/discontinuation_hgb_v1.0.0_20261126_172944.joblib"
+  },
+  "reference_data": "models/reference_v1.0.0_20261126_172944.parquet",
+  "threshold": 0.636863216214541,
+  "thresholds": {
+    "logreg": 0.6097060725083902,
+    "hgb": 0.636863216214541
+  },
+  "best_params": {
+    "logreg": {
+      "model__C": 0.1
+    },
+    "hgb": {
+      "model__min_samples_leaf": 500,
+      "model__max_leaf_nodes": 127,
+      "model__max_iter": 200,
+      "model__max_depth": 10,
+      "model__learning_rate": 0.03,
+      "model__l2_regularization": 1.0
+    }
+  },
+  "cv5": {
+    "logreg": {
+      "mean": {
+        "roc_auc": 0.9572237264754098,
+        "pr_auc": 0.9238767208502241,
+        "accuracy": 0.9030638365148483,
+        "precision": 0.8260884133108981,
+        "recall": 0.9003277027833831,
+        "f1": 0.8616095904442176,
+        "threshold": 0.5
+      },
+      "std": {
+        "roc_auc": 0.0005533214555248228,
+        "pr_auc": 0.0012497960489430552,
+        "accuracy": 0.0004684854001146972,
+        "precision": 0.001385093341339662,
+        "recall": 0.002041833647122488,
+        "f1": 0.0007003274151261956,
+        "threshold": 0.0
+      }
+    },
+    "hgb": {
+      "mean": {
+        "roc_auc": 0.9819071352162823,
+        "pr_auc": 0.9686209069752302,
+        "accuracy": 0.9287280154808382,
+        "precision": 0.8645584727051604,
+        "recall": 0.9336172677376217,
+        "f1": 0.8977603338709965,
+        "threshold": 0.5
+      },
+      "std": {
+        "roc_auc": 0.00028643165405284484,
+        "pr_auc": 0.0009486297693547619,
+        "accuracy": 0.0009039156189978388,
+        "precision": 0.0017091089379657884,
+        "recall": 0.001916854354314705,
+        "f1": 0.0012864444999210708,
+        "threshold": 0.0
+      }
+    }
+  },
+  "cv_temporal": {
+    "logreg": {
+      "roc_auc": 0.9054588588018543,
+      "pr_auc": 0.8147123625538507,
+      "accuracy": 0.8387033290813984,
+      "precision": 0.7296532402207951,
+      "recall": 0.8279610858294975,
+      "f1": 0.7711101446517086,
+      "threshold": 0.6097060725083902
+    },
+    "hgb": {
+      "roc_auc": 0.8998051667220714,
+      "pr_auc": 0.7861754425746911,
+      "accuracy": 0.8218336400327223,
+      "precision": 0.7538226747092963,
+      "recall": 0.6915075834339421,
+      "f1": 0.6902317415789966,
+      "threshold": 0.636863216214541
+    }
+  },
+  "selection_score": {
+    "logreg": 0.8692945417020375,
+    "hgb": 0.8773981747749606
+  },
+  "test_edition_93": {
+    "logreg": {
+      "roc_auc": 0.938545512903927,
+      "pr_auc": 0.902975805458769,
+      "accuracy": 0.8806134471635795,
+      "precision": 0.8465350760470592,
+      "recall": 0.7944900777100741,
+      "f1": 0.8196872751317607,
+      "threshold": 0.6097060725083902
+    },
+    "hgb": {
+      "roc_auc": 0.9567583007419795,
+      "pr_auc": 0.9209970683409286,
+      "accuracy": 0.8981322310857011,
+      "precision": 0.9203177130082816,
+      "recall": 0.768269407490139,
+      "f1": 0.8374479889042996,
+      "threshold": 0.636863216214541
+    },
+    "baseline": {
+      "roc_auc": 0.8161194602924647,
+      "pr_auc": 0.6402465765169202,
+      "accuracy": 0.8229691795594872,
+      "precision": 0.7175025109374734,
+      "recall": 0.7945042153827304,
+      "f1": 0.7540426369330748,
+      "threshold": 0.5
+    }
+  },
+  "train_editions": [
+    88,
+    89,
+    90,
+    91,
+    92
+  ],
+  "test_editions": [
+    93
+  ],
+  "n_train_rows": 2672986,
+  "n_test_rows": 621276,
+  "input_features": [
+    "Supplier",
+    "HierarchyLevel1",
+    "HierarchyLevel2",
+    "DIorDOM",
+    "SpringSummer",
+    "Seasonal",
+    "is_RO",
+    "prev_discontinued_known",
+    "price_dropped",
+    "price_was_zero",
+    "SalePriceIncVAT",
+    "ForecastPerWeek",
+    "ActualsPerWeek",
+    "weekly_revenue",
+    "WeeksOut",
+    "weeks_observed",
+    "ro_share_so_far",
+    "status_switches",
+    "price_change_pct",
+    "forecast_change_1w",
+    "forecast_to_actual",
+    "prior_editions",
+    "prev_discontinued"
+  ],
+  "raw_data_md5_prefix": "34559a3d8e36",
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "runtime_seconds": 720.4
+}

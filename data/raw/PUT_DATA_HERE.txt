@@ -1,0 +1,1 @@
+Put CatalogueDiscontinuation.csv, ProductDetails.csv and DataDictionary.xlsx here (or set RETALIX_DATA_DIR).

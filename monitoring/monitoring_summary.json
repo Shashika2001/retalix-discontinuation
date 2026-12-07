@@ -1,0 +1,22 @@
+{
+  "model_version": "v1.0.0_20261126_172944",
+  "features_drifting": [
+    "HierarchyLevel2",
+    "Supplier",
+    "HierarchyLevel1",
+    "prediction"
+  ],
+  "features_watch": [
+    "prior_editions",
+    "prev_discontinued_known",
+    "weekly_revenue",
+    "ActualsPerWeek",
+    "forecast_change_1w",
+    "forecast_to_actual",
+    "ro_share_so_far"
+  ],
+  "prediction_psi": 1.0826,
+  "ed93_mean_pr_auc": 0.9167,
+  "cv_pr_auc": 0.9686,
+  "retrain_alert": true
+}

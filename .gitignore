@@ -1,0 +1,19 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: never commit the coursework data (large and not ours to publish)
+data/raw/*
+!data/raw/PUT_DATA_HERE.txt
+data/processed/
+
+# Throw-away quick-demo model runs
+models/*_quick*
+experiments/*_20261207_085648*
+
+# Runtime logs written by the online service / batch jobs
+monitoring/serve/
+predictions/

@@ -1,0 +1,96 @@
+{
+  "quality": {
+    "catalogue_shape": [
+      3625659,
+      9
+    ],
+    "products_shape": [
+      77372,
+      6
+    ],
+    "pct_missing_catalogue": {
+      "CatEdition": 0.0,
+      "SpringSummer": 0.0,
+      "ProductKey": 0.0,
+      "WeeksOut": 0.0,
+      "Status": 0.0,
+      "SalePriceIncVAT": 0.0,
+      "ForecastPerWeek": 0.0,
+      "ActualsPerWeek": 0.0,
+      "DiscontinuedTF": 0.0
+    },
+    "pct_missing_products": {
+      "ProductKey": 0.0,
+      "Supplier": 0.0,
+      "HierarchyLevel1": 0.0,
+      "HierarchyLevel2": 0.0,
+      "DIorDOM": 0.0,
+      "Seasonal": 0.0
+    },
+    "duplicate_rows_catalogue": 0,
+    "duplicate_keys_catalogue": 0,
+    "duplicate_productkeys_products": 0,
+    "catalogue_products_missing_details": 0,
+    "zero_price_rows": 12880,
+    "zero_forecast_rows": 31,
+    "zero_actuals_rows": 131608,
+    "negative_values": 0,
+    "target_varies_within_product_edition": 0,
+    "edition_target_rate": {
+      "88": 0.359,
+      "89": 0.347,
+      "90": 0.369,
+      "91": 0.299,
+      "92": 0.302,
+      "93": 0.342,
+      "94": 1.0
+    },
+    "edition_weeksout_range": {
+      "88": {
+        "min": -24,
+        "max": -1
+      },
+      "89": {
+        "min": -24,
+        "max": -1
+      },
+      "90": {
+        "min": -24,
+        "max": -1
+      },
+      "91": {
+        "min": -24,
+        "max": -1
+      },
+      "92": {
+        "min": -24,
+        "max": -1
+      },
+      "93": {
+        "min": -24,
+        "max": -1
+      },
+      "94": {
+        "min": -24,
+        "max": -13
+      }
+    }
+  },
+  "cleaning": {
+    "status_levels": [
+      "RI",
+      "RO"
+    ],
+    "diordom_levels": [
+      "DI",
+      "DOM"
+    ],
+    "duplicates_removed": 0,
+    "zero_prices_fixed": 12880,
+    "filled_same_edition": 3,
+    "filled_other_editions": 415,
+    "filled_category_median": 10326,
+    "filled_global_median": 2136,
+    "live_rows": 331397
+  }
+}
