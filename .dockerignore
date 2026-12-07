@@ -1,0 +1,12 @@
+# Allow-list: only what the serving image needs.
+*
+!serve/
+!src/
+!config.yaml
+!batch_predict.py
+!monitor.py
+!rollback.py
+!requirements-serve.txt
+!models/
+models/*_quick*
+**/__pycache__

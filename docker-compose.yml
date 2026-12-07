@@ -1,0 +1,30 @@
+# Local deployment: online API on http://127.0.0.1:${SERVE_PORT:-8000}
+#
+#   export RETALIX_DATA_DIR=/path/to/folder/with/ProductDetails.csv
+#   docker compose up --build -d
+#   docker compose exec api python monitor.py                     # drift + latency report
+#   docker compose run --rm api python batch_predict.py \
+#       --input /data/CatalogueDiscontinuation.csv --edition 94  # weekly batch job
+#
+# Rollback: python rollback.py && docker compose restart api   (./models is mounted)
+
+services:
+  api:
+    build: .
+    image: retalix-discontinuation:local
+    ports:
+      - "${SERVE_PORT:-8000}:8000"
+    environment:
+      RETALIX_DATA_DIR: /data
+      BATCH_OUTPUT_DIR: monitoring/serve/predictions
+    volumes:
+      # Product attributes are read at startup; mounted read-only, never baked into the image
+      - "${RETALIX_DATA_DIR:?set RETALIX_DATA_DIR to the folder holding ProductDetails.csv}:/data:ro"
+      # Model versions + latest.json: a rollback on the host takes effect on restart
+      - ./models:/app/models:ro
+      # Request log (SQLite), batch outputs and run log survive restarts
+      - serve-logs:/app/monitoring/serve
+    restart: unless-stopped
+
+volumes:
+  serve-logs:

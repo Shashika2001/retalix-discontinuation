@@ -1,0 +1,16 @@
+# Pinned runtime dependencies for the serving image (online API, batch, monitor).
+# Versions match the environment the deployed model was trained and tested in
+# (Python 3.14, scikit-learn 1.9.1 - the pickled pipeline needs the same sklearn).
+# Training / notebook extras (matplotlib, seaborn, jupyter) live in requirements.txt.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+pyarrow==26.0.1
+PyYAML==6.0.4
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+uvicorn==0.55.0

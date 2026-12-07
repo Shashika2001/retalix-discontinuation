@@ -1,0 +1,4 @@
+# Test tools used locally and in CI, on top of requirements-serve.txt
+-r requirements-serve.txt
+pytest==9.2.0
+httpx==0.29.0
