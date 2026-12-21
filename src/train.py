@@ -2,7 +2,7 @@
 train.py - Step 2 of the pipeline: tune, cross-validate, evaluate, save.
 
 Run:  python -m src.train            (full run, ~20-30 min on 4 CPU cores)
-      python -m src.train --quick    (small sample, ~2 min, for demos / the viva)
+      python -m src.train --quick    (small sample, ~2 min, for demos)
 
 What it does
   1. Loads data/processed/features.parquet (created by src.prepare).

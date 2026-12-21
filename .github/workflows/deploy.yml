@@ -27,7 +27,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Unit and API tests
-        # The coursework CSVs are not in the repository: data-dependent tests skip,
+        # The raw data CSVs are not in the repository: data-dependent tests skip,
         # the serving tests use the committed model and a synthetic product table.
         run: python -m pytest -q -rs
 

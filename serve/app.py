@@ -13,7 +13,7 @@ The model is loaded ONCE at startup. Features are built by the same code as
 training (src.predict -> src.features), so there is no training/serving skew.
 Every request is logged to SQLite (serve/request_log.py) for monitoring.
 
-The coursework demo app (app/main.py, with the web page) is unchanged.
+The original demo app (app/main.py, with the web page) is unchanged.
 """
 from __future__ import annotations
 

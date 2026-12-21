@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Data: never commit the coursework data (large and not ours to publish)
+# Data: never commit the raw data (large and not ours to publish)
 data/raw/*
 !data/raw/PUT_DATA_HERE.txt
 data/processed/

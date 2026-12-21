@@ -1,7 +1,7 @@
 """
 data.py - Data ingestion, data-quality checks and cleaning.
 
-Steps covered (coursework section 1):
+Steps covered:
   * load_raw()            -> reproducible ingestion with explicit dtypes
   * data_quality_report() -> % missing, duplicates, inconsistencies
   * clean()               -> consistency fixes + invalid-value handling

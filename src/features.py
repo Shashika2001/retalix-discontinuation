@@ -1,5 +1,5 @@
 """
-features.py - Feature engineering (coursework section 3).
+features.py - Feature engineering.
 
 Every feature only uses information that is available at the moment of the
 snapshot (week `WeeksOut`), i.e. the current week and EARLIER weeks of the

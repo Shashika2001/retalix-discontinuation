@@ -1,5 +1,5 @@
 """
-tests/test_pipeline.py - Basic automated tests (coursework section 4).
+tests/test_pipeline.py - Basic automated tests.
 
 Run:  python -m pytest -q
 
@@ -18,9 +18,9 @@ from src.data import clean, load_raw, merge_products
 from src.features import build_features
 from src.pipeline import build_model
 
-# These tests read the coursework CSVs, which are not in the repository (e.g. in CI).
+# These tests read the raw data CSVs, which are not in the repository (e.g. in CI).
 pytestmark = pytest.mark.skipif(not config.CATALOGUE_FILE.exists() or not config.PRODUCTS_FILE.exists(),
-                                reason="coursework data not available (set RETALIX_DATA_DIR)")
+                                reason="raw data not available (set RETALIX_DATA_DIR)")
 
 
 @pytest.fixture(scope="module")

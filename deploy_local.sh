@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python}"
 
-: "${RETALIX_DATA_DIR:?set RETALIX_DATA_DIR to the folder holding the coursework CSV files}"
+: "${RETALIX_DATA_DIR:?set RETALIX_DATA_DIR to the folder holding the data CSV files}"
 
 echo "== 1/3 tests"
 "$PY" -m pytest -q -p no:warnings

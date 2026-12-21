@@ -5,7 +5,7 @@ Every path, constant and random seed lives here so the whole pipeline is
 reproducible: change a value in one place and every script picks it up.
 
 Note: this code was written with the help of an AI assistant (Claude) and then
-reviewed and run by the student, as required by the coursework brief.
+reviewed and run by the author.
 """
 from pathlib import Path
 import os

@@ -1,5 +1,5 @@
 """
-evaluate.py - Metrics and result plots (coursework section 5).
+evaluate.py - Metrics and result plots.
 
 Why these metrics?
   * ROC-AUC  : ranking quality independent of the threshold.

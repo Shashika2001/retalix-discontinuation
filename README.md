@@ -100,7 +100,7 @@ pip install -r requirements.txt
 ```
 
 ### Step 2 – Put the data in place
-Copy the three files from Blackboard into `data/raw/`
+Copy the three data files (`CatalogueDiscontinuation.csv`, `ProductDetails.csv`, `DataDictionary.xlsx`) into `data/raw/`
 (or set the environment variable `RETALIX_DATA_DIR` to the folder that holds them).
 
 ### Step 3 – Prepare the data (≈15 s)
@@ -131,11 +131,11 @@ Note: every run becomes the deployed model via `models/latest.json`. After a `--
 python -m pytest -q
 ```
 
-### Step 6 – Open the notebook (the main thing you show and hand in)
+### Step 6 – Open the notebook (full walkthrough)
 ```bash
 jupyter notebook notebooks/Retalix_Discontinuation_Pipeline.ipynb
 ```
-It walks through every marking-scheme item with outputs and interpretation. By default it loads the last
+It walks through every stage of the pipeline, from EDA to monitoring, with outputs and interpretation. By default it loads the last
 training run; set `RUN_TRAINING = True` (and `QUICK = True` for speed) in section 8 to retrain from inside it.
 
 ### Step 7 – Deploy the model as an API / web app
@@ -162,11 +162,11 @@ Scores edition 94 as if it were production data and writes `monitoring/drift_rep
 
 ---
 
-## 4. Key design decisions (be ready to defend these in the viva)
+## 4. Key design decisions
 
 | Decision | Why |
 |---|---|
-| Binary classification on **weekly snapshots** | brief says "at any given point in time"; `WeeksOut` is a feature |
+| Binary classification on **weekly snapshots** | predictions are needed at any point before the refresh; `WeeksOut` is a feature |
 | Edition 94 excluded from training | only weeks −24…−13 and 100% "discontinued" – a placeholder label |
 | **Time-based** test (edition 93) + temporal CV | the business always predicts a *future* refresh |
 | CV **grouped by ProductKey** | 24 rows per product would otherwise leak between folds |

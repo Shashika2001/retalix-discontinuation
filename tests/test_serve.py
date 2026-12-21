@@ -1,5 +1,5 @@
 """
-tests/test_serve.py - Feature code and online API tests that need NO coursework data.
+tests/test_serve.py - Feature code and online API tests that need NO raw data.
 
 They use the committed model artefacts (models/) and a tiny synthetic
 ProductDetails table, so they run in CI as well as locally.

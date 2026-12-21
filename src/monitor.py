@@ -1,5 +1,5 @@
 """
-monitor.py - Monitoring of the deployed model (coursework section 5).
+monitor.py - Monitoring of the deployed model.
 
 Three kinds of monitoring:
   1. Operational  : volume, latency and positive-rate of the predictions the

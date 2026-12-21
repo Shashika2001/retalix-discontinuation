@@ -1,5 +1,5 @@
 """
-pipeline.py - Preprocessing + model definitions (coursework sections 3 & 4).
+pipeline.py - Preprocessing + model definitions.
 
 Everything from raw engineered columns to a probability is ONE sklearn
 Pipeline object, so:

@@ -19,7 +19,7 @@ input and score distributions every week catches that before people act on
 stale predictions. Labels arrive only after the refresh; then re-run
 evaluate.py on the new edition to check real performance.
 
-(src/monitor.py is the coursework's offline monitoring of edition 94; this
+(src/monitor.py is the offline monitoring of edition 94; this
 script monitors what the deployed service actually receives.)
 """
 from __future__ import annotations

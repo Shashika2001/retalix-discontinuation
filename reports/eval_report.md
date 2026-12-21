@@ -1,6 +1,6 @@
 # Evaluation report – model v1.0.0_20261207_090215
 
-Generated 2026-12-07T14:56:51+00:00 on held-out edition 93 (621,276 weekly snapshots, 34.2% discontinued). Decision threshold 0.637.
+Generated 2026-12-07T15:04:22+00:00 on held-out edition 93 (621,276 weekly snapshots, 34.2% discontinued). Decision threshold 0.637.
 
 **Gate: PASSED**
 

@@ -144,7 +144,7 @@ Each switch is recorded in `models/deploy_history.json`.
 `.github/workflows/deploy.yml` runs on every push and pull request:
 
 1. Install the pinned requirements (`requirements-serve.txt`) plus the test tools.
-2. Run `pytest`. Tests that need the real coursework data are skipped when it is absent, as it is on
+2. Run `pytest`. Tests that need the real data are skipped when it is absent, as it is on
    GitHub. The serving tests use a small synthetic product table.
 3. Run the evaluation gate. Without the data, it uses `--gate-only` mode, which re-checks the committed
    `reports/eval_report.json` against `config.yaml`. It also checks that the report belongs to the
